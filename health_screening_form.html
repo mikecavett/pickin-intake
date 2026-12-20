@@ -197,11 +197,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <label><input type="radio" name="aud10" value="4 – Yes, during the last year"><span>Yes, during the last year</span></label>
     </div></div>
 
+    <script>
+    function concernScale(name, label) {
+      let h = `<div class="sq"><div class="sq-label" style="font-weight:600">${label}<div class="yn-note">0 = not concerned &nbsp;·&nbsp; 10 = very concerned</div></div><div class="sq-opts">`;
+      for (let i = 0; i <= 10; i++) h += `<label><input type="radio" name="${name}" value="${i}"><span>${i}</span></label>`;
+      h += `</div></div>`;
+      document.write(h);
+    }
+    concernScale('concern_alcohol','How concerned are you about your alcohol use right now?');
+    </script>
+
     <!-- SECTION 2: DAST-10 -->
     <div class="section">
       <div class="section-title">Section 2: Substance Use</div>
       <div class="section-sub">DAST-10. Drug use here means non-medical use of drugs, or medications taken beyond their directions, over the past 12 months.</div>
     </div>
+
+
+    <div class="yn">
+      <div class="yn-q">Have you used marijuana, THC or CBD in the past year?</div>
+      <div class="yn-opts">
+        <label><input type="radio" name="mj_used" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="mj_used" value="No"><span>No</span></label>
+      </div>
+    </div>
+    <div class="yn">
+      <div class="yn-q">Is it prescribed or recommended by a healthcare professional?</div>
+      <div class="yn-opts">
+        <label><input type="radio" name="mj_prescribed" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="mj_prescribed" value="No"><span>No</span></label>
+      </div>
+    </div>
+    <div class="field-group" style="margin:10px 0 14px"><label>How much do you usually use in a week?</label><input type="text" name="mj_amount"></div>
+    <script>concernScale('concern_mj','How concerned are you about your marijuana use right now?');</script>
+    <br>
 
     <script>
     const dastQs = [
@@ -227,6 +256,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       </div>`);
     });
     </script>
+
+    <script>concernScale('concern_drugs','How concerned are you about your drug use right now?');</script>
 
     <!-- SECTION 3: FAGERSTROM -->
     <div class="section">
@@ -294,6 +325,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       </div>
     </div>
     <div class="field-group" style="margin-top:8px"><label>If current, which product and interest in quitting (0–10)?</label><input type="text" name="nic_product"></div>
+    <script>concernScale('concern_nicotine','How concerned are you about your nicotine use right now?');</script>
 
     <!-- SECTION 4: PHQ-8 -->
     <div class="section">
@@ -390,10 +422,18 @@ document.getElementById('hs-form').addEventListener('submit', function(e) {
     '── AUDIT (Alcohol) ──',
     'TOTAL SCORE: ' + auditTotal + ' / 40',
     ...[['aud1','How often you drink'],['aud2','Drinks on a typical day'],['aud3','Six or more drinks at once'],['aud4','Unable to stop once started'],['aud5','Failed expectations due to drinking'],['aud6','Morning drink to get going'],['aud7','Guilt or remorse after drinking'],['aud8','Unable to remember the night before'],['aud9','Injury as a result of drinking'],['aud10','Others concerned about your drinking']].map(([k,lbl])=>`${lbl}: ${get(k)}`),
+    'Concern about alcohol use: ' + (fd.get('concern_alcohol') ? fd.get('concern_alcohol') + ' / 10' : '—'),
+    '',
+    '── MARIJUANA / THC / CBD ──',
+    'Used in the past year: ' + get('mj_used'),
+    'Prescribed or recommended: ' + get('mj_prescribed'),
+    'Usual weekly use: ' + get('mj_amount'),
+    'Concern about marijuana use: ' + (fd.get('concern_mj') ? fd.get('concern_mj') + ' / 10' : '—'),
     '',
     '── DAST-10 (Substance Use) ──',
     'TOTAL SCORE: ' + dastTotal + ' / 10',
     ...[['dast1','Non-medical drug use'],['dast2','More than one drug at a time'],['dast3','Able to stop when you want'],['dast4','Blackouts or flashbacks from drug use'],['dast5','Feeling bad or guilty about drug use'],['dast6','Family complaints about drug involvement'],['dast7','Neglecting family due to drug use'],['dast8','Illegal activities to obtain drugs'],['dast9','Withdrawal symptoms when stopping'],['dast10','Medical problems from drug use']].map(([k,lbl])=>`${lbl}: ${get(k)}`),
+    'Concern about drug use: ' + (fd.get('concern_drugs') ? fd.get('concern_drugs') + ' / 10' : '—'),
     '',
     '── FAGERSTRÖM (Nicotine) ──',
     'Current smoker: ' + (fd.get('smokes') === 'no' ? 'No' : 'Yes'),
@@ -401,6 +441,7 @@ document.getElementById('hs-form').addEventListener('submit', function(e) {
     ...(fd.get('smokes') === 'no' ? [] : [['fag1','Time to first cigarette after waking'],['fag2','Difficulty not smoking in forbidden places'],['fag3','Most valued cigarette of the day'],['fag4','Number of cigarettes per day'],['fag5','More smoking in first hours after waking'],['fag6','Smoking when ill and in bed']].map(([k,lbl])=>`${lbl}: ${get(k)}`)),
     'Nicotine product status: ' + get('nic_status'),
     'Product/quit interest: ' + get('nic_product'),
+    'Concern about nicotine use: ' + (fd.get('concern_nicotine') ? fd.get('concern_nicotine') + ' / 10' : '—'),
     '',
     '── PHQ-8 (Mood) ──',
     'TOTAL SCORE: ' + phqTotal + ' / 24',
@@ -427,6 +468,12 @@ document.getElementById('hs-form').addEventListener('submit', function(e) {
       '<div class="results-section"><h3>AUDIT · Alcohol Use</h3>' +
       '<div class="score-line">Your score: ' + auditTotal + ' / 40</div>' +
       [['aud1','How often you drink'],['aud2','Drinks on a typical day'],['aud3','Six or more drinks at once'],['aud4','Unable to stop once started'],['aud5','Failed expectations due to drinking'],['aud6','Morning drink to get going'],['aud7','Guilt or remorse after drinking'],['aud8','Unable to remember the night before'],['aud9','Injury as a result of drinking'],['aud10','Others concerned about your drinking']].map(([k,lbl])=>'<div class="results-row"><span class="lbl">'+lbl+'</span><span class="val">'+get(k)+'</span></div>').join('') + '</div>' +
+      '<div class="results-section"><h3>Concern, 0 to 10</h3>' +
+      '<div class="results-row"><span class="lbl">Alcohol use</span><span class="val">' + (fd.get('concern_alcohol') ? fd.get('concern_alcohol') + ' / 10' : '—') + '</span></div>' +
+      '<div class="results-row"><span class="lbl">Marijuana, THC or CBD in the past year</span><span class="val">' + get('mj_used') + '</span></div>' +
+      '<div class="results-row"><span class="lbl">Marijuana use</span><span class="val">' + (fd.get('concern_mj') ? fd.get('concern_mj') + ' / 10' : '—') + '</span></div>' +
+      '<div class="results-row"><span class="lbl">Drug use</span><span class="val">' + (fd.get('concern_drugs') ? fd.get('concern_drugs') + ' / 10' : '—') + '</span></div>' +
+      '<div class="results-row"><span class="lbl">Nicotine use</span><span class="val">' + (fd.get('concern_nicotine') ? fd.get('concern_nicotine') + ' / 10' : '—') + '</span></div>' + '</div>' +
       '<div class="results-section"><h3>DAST-10 · Substance Use</h3>' +
       '<div class="score-line">Your score: ' + dastTotal + ' / 10</div>' +
       [['dast1','Non-medical drug use'],['dast2','More than one drug at a time'],['dast3','Able to stop when you want'],['dast4','Blackouts or flashbacks from drug use'],['dast5','Feeling bad or guilty about drug use'],['dast6','Family complaints about drug involvement'],['dast7','Neglecting family due to drug use'],['dast8','Illegal activities to obtain drugs'],['dast9','Withdrawal symptoms when stopping'],['dast10','Medical problems from drug use']].map(([k,lbl])=>'<div class="results-row"><span class="lbl">'+lbl+'</span><span class="val">'+get(k)+'</span></div>').join('') + '</div>' +
