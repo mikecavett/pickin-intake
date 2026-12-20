@@ -38,6 +38,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .choice-opts label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#444;cursor:pointer;padding:6px 12px;border:1.5px solid #DDDDDD;border-radius:20px;transition:all .15s;background:white}
 .choice-opts label:has(input:checked){border-color:#1B3A4B;background:#EEF3F6;color:#1B3A4B;font-weight:600}
 .choice-opts input{width:14px;height:14px;accent-color:#1B3A4B}
+.choice-block.food{margin-bottom:14px}
+.choice-block.food .choice-label{font-weight:600;font-size:13px;margin-bottom:6px}
+.choice-block.food .choice-label span{font-weight:400;color:#888}
+.num-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.num-row input{width:90px;border:1.5px solid #C8BEB4;border-radius:4px;padding:8px 10px;font-size:14px;color:#2C2C2C;background:white;outline:none;font-family:inherit}
+.num-row input:focus{border-color:#1B3A4B}
+.num-row span{font-size:12.5px;color:#666}
+.credit{font-size:10.5px;color:#AAAAAA;font-style:italic;text-align:center;margin-top:22px}
 /* Agreement */
 .agr-callout{background:white;border-left:4px solid #1B3A4B;padding:16px 18px;margin:14px 0;border-radius:0 4px 4px 0}
 .agr-callout p{font-size:12.5px;color:#444;margin-bottom:7px}
@@ -173,6 +181,129 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <p class="q-sub">Breakfast through your last snack of the night, on a regular day.</p>
       <textarea name="q7" rows="4"></textarea>
     </div>
+
+    <div class="q-block">
+      <label class="q-label">Over the last 4 weeks, how often did you eat or drink the following?</label>
+      <p class="q-sub">Your best guess is fine. It's okay if something you eat falls into more than one category.</p>
+      <div class="choice-block food">
+        <div class="choice-label">Fruit</div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_fruit" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_fruit" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_fruit" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_fruit" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_fruit" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_fruit" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Vegetables</div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_veg" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_veg" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_veg" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_veg" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_veg" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_veg" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Whole grains <span>(oats, brown rice, whole grain bread or cereal)</span></div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_whole" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_whole" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_whole" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_whole" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_whole" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_whole" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Refined grains <span>(white flour or white rice, bread, tortillas, pasta, baked goods)</span></div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_refined" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_refined" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_refined" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_refined" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_refined" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_refined" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Packaged, prepared, restaurant, takeout or fast food meals</div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_prepared" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_prepared" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_prepared" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_prepared" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_prepared" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_prepared" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Sugary foods and drinks</div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_sugar" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_sugar" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_sugar" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_sugar" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_sugar" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_sugar" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Salty foods <span>(chips, crackers, canned soups, sauces, dressings)</span></div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_salt" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_salt" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_salt" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_salt" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_salt" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_salt" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+      <div class="choice-block food">
+        <div class="choice-label">Fried foods</div>
+        <div class="choice-opts">
+          <label><input type="radio" name="diet_fried" value="Never"><span>Never</span></label>
+          <label><input type="radio" name="diet_fried" value="Less than once a week"><span>Less than once a week</span></label>
+          <label><input type="radio" name="diet_fried" value="1 to 3 times a week"><span>1 to 3 times a week</span></label>
+          <label><input type="radio" name="diet_fried" value="4 to 6 times a week"><span>4 to 6 times a week</span></label>
+          <label><input type="radio" name="diet_fried" value="1 to 2 times a day"><span>1 to 2 times a day</span></label>
+          <label><input type="radio" name="diet_fried" value="3 or more times a day"><span>3 or more times a day</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">Which sources of protein do you eat at least a few times a week?</label>
+      <p class="q-sub">Select all that apply.</p>
+      <div class="choice-opts">
+        <label><input type="checkbox" name="protein" value="Beef, pork or lamb"><span>Beef, pork or lamb</span></label>
+        <label><input type="checkbox" name="protein" value="Lunchmeat, bacon or sausage"><span>Lunchmeat, bacon or sausage</span></label>
+        <label><input type="checkbox" name="protein" value="Poultry"><span>Poultry</span></label>
+        <label><input type="checkbox" name="protein" value="Wild game"><span>Wild game</span></label>
+        <label><input type="checkbox" name="protein" value="Fish or seafood"><span>Fish or seafood</span></label>
+        <label><input type="checkbox" name="protein" value="Beans and legumes"><span>Beans and legumes</span></label>
+        <label><input type="checkbox" name="protein" value="Nuts and seeds"><span>Nuts and seeds</span></label>
+        <label><input type="checkbox" name="protein" value="Dairy"><span>Dairy</span></label>
+        <label><input type="checkbox" name="protein" value="Eggs"><span>Eggs</span></label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <label class="q-label">In an average week over the last 30 days, how many days did you do moderate to vigorous physical activity?</label>
+      <p class="q-sub">Walking fast, running, biking, swimming, dancing, anything that causes a light or heavy sweat.</p>
+      <div class="num-row"><input type="number" name="pa_days" min="0" max="7" inputmode="numeric"><span>days a week</span></div>
+    </div>
+    <div class="q-block">
+      <label class="q-label">On those days, how many minutes do you average?</label>
+      <div class="num-row"><input type="number" name="pa_minutes" min="0" max="1440" inputmode="numeric"><span>minutes</span></div>
+    </div>
+    <div class="q-block">
+      <label class="q-label">How many times a week do you currently do exercises to strengthen your muscles?</label>
+      <div class="num-row"><input type="number" name="pa_strength" min="0" max="30" inputmode="numeric"><span>times a week</span></div>
+    </div>
     <div class="q-block">
       <label class="q-label"><span class="q-num">8.</span> Medical history.</label>
       <p class="q-sub">Any current conditions, diagnoses, or ongoing treatments I should know about.</p>
@@ -294,6 +425,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="submit-wrap">
       <button type="submit" class="btn-submit no-print" id="submit-btn">Send to Mike</button>
     </div>
+    <p class="credit no-print">Diet, activity and sleep questions adapted from the Lifestyle Medicine Short Assessment Form, © 2024 American College of Lifestyle Medicine.</p>
     <div class="msg success" id="msg-success">Thank you. Your intake has been sent. Mike will read everything before your first session.</div>
     <div class="msg error" id="msg-error">Something went wrong. Please email Mike directly at the contact information he provided.</div>
 
@@ -315,6 +447,9 @@ document.getElementById('psi-form').addEventListener('submit', function(e) {
   btn.disabled = true; btn.textContent = 'Sending...';
   const fd = new FormData(this);
   const get = k => fd.get(k) || '—';
+  const protein = fd.getAll('protein').join(', ') || '—';
+  const paD = parseFloat(fd.get('pa_days')), paM = parseFloat(fd.get('pa_minutes'));
+  const paWeekly = (isNaN(paD) || isNaN(paM)) ? '—' : String(Math.round(paD * paM));
 
   const lines = [
     '════════════════════════════════',
@@ -343,6 +478,23 @@ document.getElementById('psi-form').addEventListener('submit', function(e) {
     '',
     '── YOUR BODY ──',
     '7. Typical day of eating:\n' + get('q7'),
+    '',
+    'How often, last 4 weeks:',
+    'Fruit: ' + get('diet_fruit'),
+    'Vegetables: ' + get('diet_veg'),
+    'Whole grains: ' + get('diet_whole'),
+    'Refined grains: ' + get('diet_refined'),
+    'Packaged, prepared, restaurant, takeout or fast food meals: ' + get('diet_prepared'),
+    'Sugary foods and drinks: ' + get('diet_sugar'),
+    'Salty foods: ' + get('diet_salt'),
+    'Fried foods: ' + get('diet_fried'),
+    'Protein sources (a few times a week or more): ' + protein,
+    '',
+    'Physical activity, average week over the last 30 days:',
+    'Moderate to vigorous activity: ' + get('pa_days') + ' days a week, ' + get('pa_minutes') + ' minutes on those days',
+    'Weekly minutes: ' + paWeekly + ' (guideline is 150)',
+    'Strength training: ' + get('pa_strength') + ' times a week',
+    '',
     '8. Medical history:\n' + get('q8'),
     '9. Medications/supplements:\n' + get('q9'),
     '10. Mental health:\n' + get('q10'),
@@ -399,7 +551,21 @@ document.getElementById('psi-form').addEventListener('submit', function(e) {
       q(4,'What have you previously tried in relation to this? What has worked even a little bit?') + q(5,'What have some of your obstacles been?') +
       q(6,'Is there anyone in your life who knows you are doing this? Are they supportive?') + '</div>' +
       '<div class="results-section"><h3>Your Body</h3>' +
-      q(7,'Typical day of eating') + q(8,'Medical history') +
+      q(7,'Typical day of eating') + 
+      '<p class="results-q">How often, over the last 4 weeks</p>' +
+      '<div class="results-row"><span class="lbl">Fruit</span><span class="val">'+get('diet_fruit')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Vegetables</span><span class="val">'+get('diet_veg')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Whole grains</span><span class="val">'+get('diet_whole')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Refined grains</span><span class="val">'+get('diet_refined')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Packaged, prepared, restaurant, takeout or fast food meals</span><span class="val">'+get('diet_prepared')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Sugary foods and drinks</span><span class="val">'+get('diet_sugar')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Salty foods</span><span class="val">'+get('diet_salt')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Fried foods</span><span class="val">'+get('diet_fried')+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Protein sources</span><span class="val">'+protein+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Moderate to vigorous activity</span><span class="val">'+get('pa_days')+' days a week, '+get('pa_minutes')+' minutes'+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Weekly minutes</span><span class="val">'+paWeekly+'</span></div>' +
+      '<div class="results-row"><span class="lbl">Strength training</span><span class="val">'+get('pa_strength')+' times a week'+'</span></div>' +
+      q(8,'Medical history') +
       q(9,'Medications and supplements') + q(10,'Mental health') +
       q(11,'Eating or food relationship') + '</div>' +
       '<div class="results-section"><h3>Your Life</h3>' +
