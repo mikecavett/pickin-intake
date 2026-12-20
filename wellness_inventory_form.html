@@ -63,6 +63,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .choice-opts label:has(input:checked){border-color:#1B3A4B;background:#EEF3F6}
 .choice-opts input{width:14px;height:14px;accent-color:#1B3A4B}
 
+.rank-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.rank-row label{display:block;font-size:11px;font-weight:600;color:#1B3A4B;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.rank-row select{width:100%;padding:8px;border:1.5px solid #C8BEB4;border-radius:4px;background:white;font-size:13px;color:#2C2C2C;font-family:inherit}
+@media(max-width:500px){.rank-row{grid-template-columns:1fr}}
+.credit{font-size:10.5px;color:#AAAAAA;font-style:italic;text-align:center;margin-top:22px}
+
 /* Safety box */
 .safety-box{background:white;border:1.5px solid #1B3A4B;border-radius:6px;padding:16px 18px;margin:20px 0}
 .safety-box p{font-size:13.5px;font-weight:600;color:#2C2C2C;margin-bottom:12px}
@@ -163,6 +169,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     ratingScale('body_health','Physical health overall','At this moment, how would you honestly rate your overall health?');
     ratingScale('body_movement','Movement and exercise','How much are you currently exercising?');
     ratingScale('body_sleep','Sleep','Quality and consistency. How completely do you wake up feeling rested?');
+    </script>
+
+    <div class="choice-block">
+      <div class="choice-label">Over the last 2 weeks, how many hours of sleep did you average in a 24-hour period?</div>
+      <div class="choice-opts">
+        <label><input type="radio" name="sleep_hours" value="Less than 4 hours"><span>Less than 4</span></label>
+        <label><input type="radio" name="sleep_hours" value="4 to 5 hours"><span>4 to 5</span></label>
+        <label><input type="radio" name="sleep_hours" value="5 to 6 hours"><span>5 to 6</span></label>
+        <label><input type="radio" name="sleep_hours" value="6 to 7 hours"><span>6 to 7</span></label>
+        <label><input type="radio" name="sleep_hours" value="7 to 8 hours"><span>7 to 8</span></label>
+        <label><input type="radio" name="sleep_hours" value="8 to 9 hours"><span>8 to 9</span></label>
+        <label><input type="radio" name="sleep_hours" value="9 or more hours"><span>9 or more</span></label>
+      </div>
+    </div>
+
+    <script>
     ratingScale('body_nutrition','Nutrition','How healthy are you currently eating?');
     ratingScale('body_energy','Energy','How complete is your baseline energy throughout a typical day?');
     ratingScale('body_substances','Your relationship with substances','How much does your relationship with alcohol, tobacco, caffeine, or anything else factor in?');
@@ -196,6 +218,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     ratingScale('r_importance','How important is it to you right now to make real changes?','0 = not a priority  ·  10 = the most important thing in my life right now');
     ratingScale('r_confidence','How confident are you that you could actually make those changes?','0 = no confidence  ·  10 = completely confident');
     </script>
+
+    <div class="choice-block">
+      <div class="choice-label" style="margin-bottom:3px">Which three areas are you most motivated to work on right now?</div>
+      <div class="choice-sub">Rank your top three, with 1 being the one you are most motivated to change.</div>
+      <div class="rank-row">
+        <div><label>1</label><select name="rank1"><option value="">Choose one</option><option>Nutrition</option><option>Physical activity</option><option>Sleep</option><option>Stress management</option><option>Social connection</option><option>Substances</option></select></div>
+        <div><label>2</label><select name="rank2"><option value="">Choose one</option><option>Nutrition</option><option>Physical activity</option><option>Sleep</option><option>Stress management</option><option>Social connection</option><option>Substances</option></select></div>
+        <div><label>3</label><select name="rank3"><option value="">Choose one</option><option>Nutrition</option><option>Physical activity</option><option>Sleep</option><option>Stress management</option><option>Social connection</option><option>Substances</option></select></div>
+      </div>
+    </div>
 
     <!-- STATUS CHECKS -->
     <div class="section">
@@ -260,6 +292,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="submit-wrap no-print">
       <button type="submit" class="btn-submit" id="submit-btn">Send to Mike</button>
     </div>
+    <p class="credit no-print">Diet, activity and sleep questions adapted from the Lifestyle Medicine Short Assessment Form, © 2024 American College of Lifestyle Medicine.</p>
     <div class="msg success" id="msg-success">
       Thank you. Your wellness inventory has been sent. Mike will read it before your discovery call.
     </div>
@@ -304,6 +337,7 @@ document.getElementById('wi-form').addEventListener('submit', function(e) {
     'Physical health overall: ' + get('body_health') + '/10',
     'Movement and exercise: ' + get('body_movement') + '/10',
     'Sleep: ' + get('body_sleep') + '/10',
+    'Sleep hours, last 2 weeks: ' + get('sleep_hours'),
     'Nutrition: ' + get('body_nutrition') + '/10',
     'Energy: ' + get('body_energy') + '/10',
     'Relationship with substances: ' + get('body_substances') + '/10',
@@ -321,6 +355,7 @@ document.getElementById('wi-form').addEventListener('submit', function(e) {
     '── READINESS ──',
     'Importance of making changes: ' + get('r_importance') + '/10',
     'Confidence in making changes: ' + get('r_confidence') + '/10',
+    'Most motivated to work on: 1. ' + get('rank1') + '  2. ' + get('rank2') + '  3. ' + get('rank3'),
     '',
     '── STATUS CHECKS ──',
     'Alcohol: ' + get('alcohol'),
@@ -357,6 +392,7 @@ document.getElementById('wi-form').addEventListener('submit', function(e) {
       '<div class="results-row"><span class="label">Physical health overall</span><span class="value">' + get('body_health') + '/10</span></div>' +
       '<div class="results-row"><span class="label">Movement and exercise</span><span class="value">' + get('body_movement') + '/10</span></div>' +
       '<div class="results-row"><span class="label">Sleep</span><span class="value">' + get('body_sleep') + '/10</span></div>' +
+      '<div class="results-row"><span class="label">Sleep hours, last 2 weeks</span><span class="value">' + get('sleep_hours') + '</span></div>' +
       '<div class="results-row"><span class="label">Nutrition</span><span class="value">' + get('body_nutrition') + '/10</span></div>' +
       '<div class="results-row"><span class="label">Energy</span><span class="value">' + get('body_energy') + '/10</span></div>' +
       '<div class="results-row"><span class="label">Relationship with substances</span><span class="value">' + get('body_substances') + '/10</span></div></div>' +
@@ -370,7 +406,8 @@ document.getElementById('wi-form').addEventListener('submit', function(e) {
       '<div class="results-row"><span class="label">Overall gratitude</span><span class="value">' + get('life_satisfaction') + '/10</span></div></div>' +
       '<div class="results-section"><h3>READINESS</h3>' +
       '<div class="results-row"><span class="label">Importance of making changes</span><span class="value">' + get('r_importance') + '/10</span></div>' +
-      '<div class="results-row"><span class="label">Confidence in making changes</span><span class="value">' + get('r_confidence') + '/10</span></div></div>' +
+      '<div class="results-row"><span class="label">Confidence in making changes</span><span class="value">' + get('r_confidence') + '/10</span></div>' +
+      '<div class="results-row"><span class="label">Most motivated to work on</span><span class="value">1. ' + get('rank1') + ' · 2. ' + get('rank2') + ' · 3. ' + get('rank3') + '</span></div></div>' +
       '<div class="results-section"><h3>STATUS CHECKS</h3>' +
       '<div class="results-row"><span class="label">Alcohol</span><span class="value">' + get('alcohol') + '</span></div>' +
       '<div class="results-row"><span class="label">Nicotine / tobacco</span><span class="value">' + get('nicotine') + '</span></div>' +
