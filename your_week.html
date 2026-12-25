@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Week | Pickin' Up Those Peaces</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #F7F2EC; color: #2C2C2C; padding: 20px 16px 60px; font-size: 14px; }
+  .container { max-width: 680px; margin: 0 auto; }
+
+
+  .brand { font-size: 18px; font-weight: 700; color: #1B3A4B; letter-spacing: 1px; margin-bottom: 4px; text-transform: uppercase; }
+  .rule { border: none; border-top: 2.5px solid #7B5733; margin: 6px 0 8px; }
+  .doc-title { font-size: 13px; color: #555; font-style: italic; margin-bottom: 18px; }
+
+  .welcome { background: #fff; border-left: 5px solid #1B3A4B; border-radius: 4px; padding: 14px 16px; margin-bottom: 20px; font-size: 14px; line-height: 1.55; }
+  .welcome .sig { margin-top: 8px; }
+
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: #1B3A4B; margin-bottom: 5px; }
+  .field input { width: 100%; border: none; border-bottom: 2px solid #C8BEB4; background: transparent; padding: 6px 0; font-size: 15px; color: #2C2C2C; outline: none; font-family: Arial, sans-serif; }
+  .field input:focus { border-bottom-color: #1B3A4B; }
+
+  .card { background: #fff; border: 1px solid #E0D8D0; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .card-title { font-size: 13px; font-weight: 700; color: #1B3A4B; letter-spacing: 1px; text-transform: uppercase; border-bottom: 2px solid #7B5733; padding-bottom: 6px; margin-bottom: 6px; }
+  .card-sub { font-size: 13px; color: #666; font-style: italic; margin-bottom: 12px; }
+
+  .rate-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .rate-name { width: 62px; font-size: 14px; font-weight: 700; color: #1B3A4B; flex: 0 0 auto; }
+  .nums { display: flex; gap: 4px; flex: 1; }
+  .num { flex: 1; min-width: 0; height: 36px; border: 1.5px solid #D5CCC2; border-radius: 4px; background: #fff; font-size: 13px; font-weight: 700; color: #555; cursor: pointer; padding: 0; font-family: Arial, sans-serif; }
+  .num:hover { border-color: #7B5733; color: #7B5733; }
+  .num.on { background: #1B3A4B; border-color: #1B3A4B; color: #fff; }
+
+  .goal { border-top: 1px solid #EDE6DE; padding-top: 12px; margin-top: 12px; }
+  .goal:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .goal-num { font-size: 13px; font-weight: 700; color: #7B5733; margin-bottom: 5px; }
+  .line { width: 100%; border: none; border-bottom: 2px solid #C8BEB4; background: transparent; padding: 6px 0; font-size: 15px; color: #2C2C2C; outline: none; font-family: Arial, sans-serif; }
+  .line:focus { border-bottom-color: #1B3A4B; }
+  .small-label { font-size: 12px; font-weight: 700; color: #1B3A4B; margin: 10px 0 4px; }
+  .rate-label { font-size: 12px; font-weight: 700; color: #1B3A4B; margin: 10px 0 5px; }
+
+  textarea { width: 100%; border: 1.5px solid #C8BEB4; border-radius: 4px; padding: 9px; font-size: 15px; font-family: Arial, sans-serif; color: #2C2C2C; background: #fff; resize: none; overflow: hidden; outline: none; line-height: 1.5; min-height: 46px; }
+  textarea.tall { min-height: 84px; }
+  textarea:focus { border-color: #1B3A4B; }
+
+  .question { font-size: 14px; font-weight: 700; color: #1B3A4B; margin: 16px 0 6px; padding-left: 12px; border-left: 4px solid #7B5733; }
+
+  .send-wrap { text-align: center; margin-top: 22px; }
+  .send { background: #1B3A4B; color: #fff; border: none; padding: 14px 48px; font-size: 15px; font-weight: 700; border-radius: 4px; cursor: pointer; font-family: Arial, sans-serif; }
+  .send:hover { background: #7B5733; }
+  .note { display: none; margin-top: 14px; font-size: 13px; color: #1B3A4B; }
+  .note.err { color: #9B2C2C; }
+  .done-msg { font-size: 14px; margin: 8px 0 14px; }
+  .copy { white-space: pre-wrap; word-wrap: break-word; font-size: 14px; line-height: 1.55; background: #FAF7F3; border: 1px solid #E0D8D0; border-radius: 4px; padding: 12px 14px; }
+  @media print { body { background: #fff; } .no-print, .welcome { display: none !important; } }
+  .footer-note { text-align: center; font-size: 11px; color: #999; margin-top: 30px; }
+
+  @media (max-width: 520px) {
+    .meta { grid-template-columns: 1fr; }
+    .rate-row { flex-direction: column; align-items: stretch; gap: 5px; }
+    .rate-name { width: auto; }
+    .num { height: 38px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand">Pickin&rsquo; Up Those Peaces</div>
+  <hr class="rule">
+  <div class="doc-title">Your Week &nbsp;&middot;&nbsp; After each session</div>
+
+  <div class="welcome">
+    This takes just a few minutes of your time, and it is where you keep track of your goals from week to week. When you send it, a copy comes to me and a copy goes to you.
+    <div class="sig">Thank you,<br>Mike Cavett</div>
+  </div>
+
+  <div class="meta">
+    <div class="field"><label>Your name</label><input type="text" id="client_name" autocomplete="off"></div>
+    <div class="field"><label>Your email</label><input type="email" id="client_email" autocomplete="off"></div>
+    <div class="field"><label>Session date</label><input type="date" id="session_date"></div>
+  </div>
+
+  <div id="form">
+  <div class="card">
+    <div class="card-title">Last Week&rsquo;s Goals</div>
+    <div class="card-sub">If this is your first week, go straight to This Week&rsquo;s Goals.</div>
+
+    <div class="goal">
+      <div class="goal-num">Goal 1</div>
+      <input class="line" type="text" id="last1" autocomplete="off">
+      <div class="rate-label">Success, from 1 to 10</div>
+      <div class="nums" id="rate1"></div>
+    </div>
+    <div class="goal">
+      <div class="goal-num">Goal 2</div>
+      <input class="line" type="text" id="last2" autocomplete="off">
+      <div class="rate-label">Success, from 1 to 10</div>
+      <div class="nums" id="rate2"></div>
+    </div>
+    <div class="goal">
+      <div class="goal-num">Goal 3</div>
+      <input class="line" type="text" id="last3" autocomplete="off">
+      <div class="rate-label">Success, from 1 to 10</div>
+      <div class="nums" id="rate3"></div>
+    </div>
+
+    <div class="question">What went well, and what did you learn?</div>
+    <textarea class="tall" id="learned"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-title">This Week&rsquo;s Goals</div>
+    <div class="card-sub">One, two or three goals.</div>
+
+    <div class="goal">
+      <div class="goal-num">Goal 1</div>
+      <textarea id="next1"></textarea>
+      <div class="small-label">Strengths / Resources</div>
+      <input class="line" type="text" id="res1" autocomplete="off">
+    </div>
+    <div class="goal">
+      <div class="goal-num">Goal 2</div>
+      <textarea id="next2"></textarea>
+      <div class="small-label">Strengths / Resources</div>
+      <input class="line" type="text" id="res2" autocomplete="off">
+    </div>
+    <div class="goal">
+      <div class="goal-num">Goal 3</div>
+      <textarea id="next3"></textarea>
+      <div class="small-label">Strengths / Resources</div>
+      <input class="line" type="text" id="res3" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="send-wrap">
+    <button class="send" id="send">Send to Mike</button>
+    <div class="note" id="note"></div>
+  </div>
+  </div>
+
+  <div id="done" style="display:none">
+    <div class="card">
+      <div class="card-title">Sent</div>
+      <div id="done-msg" class="done-msg"></div>
+      <div id="copy" class="copy"></div>
+      <div class="send-wrap no-print"><button class="send" type="button" onclick="window.print()">Print or save your copy</button></div>
+    </div>
+  </div>
+
+  <div class="footer-note">Pickin&rsquo; Up Those Peaces &nbsp;&middot;&nbsp; Your Week &nbsp;&middot;&nbsp; 2026</div>
+</div>
+
+<script>
+  // Nothing typed here is stored in the browser. Close the tab and it is gone.
+  var SERVICE = 'service_v4dxl9i';
+  var TEMPLATE_TO_MIKE = 'template_u5addae';
+  var TEMPLATE_TO_CLIENT = '';   // the client's copy; empty means no copy is emailed
+  var KEY = '9-AsILd_Lat9pm48a';
+  try { emailjs.init(KEY); } catch (e) {}
+
+  document.querySelectorAll('.nums').forEach(function (row) {
+    for (var n = 1; n <= 10; n++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'num';
+      b.textContent = n;
+      b.addEventListener('click', function () {
+        var was = this.classList.contains('on');
+        row.querySelectorAll('.num').forEach(function (x) { x.classList.remove('on'); });
+        if (!was) this.classList.add('on');
+      });
+      row.appendChild(b);
+    }
+  });
+  document.querySelectorAll('textarea').forEach(function (t) {
+    t.addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  });
+
+  function val(id) { return document.getElementById(id).value.replace(/\s+$/,'').replace(/^\s+/,''); }
+  function one(s) { return s.replace(/\s*\n\s*/g, ' '); }
+  function rating(n) { var b = document.querySelector('#rate' + n + ' .num.on'); return b ? b.textContent : ''; }
+
+  function buildText() {
+    var L = ['YOUR WEEK', 'Name: ' + val('client_name'), 'Email: ' + val('client_email'), 'Session date: ' + val('session_date'), '', "LAST WEEK'S GOALS"];
+    var any = false, n;
+    for (n = 1; n <= 3; n++) {
+      if (val('last' + n) || rating(n)) { any = true; L.push('Goal ' + n + ': ' + one(val('last' + n))); L.push('Success: ' + rating(n)); }
+    }
+    if (!any) L.push('(none)');
+    L.push('What went well, and what I learned:');
+    L.push(val('learned') || '(nothing added)');
+    L.push(''); L.push("THIS WEEK'S GOALS");
+    any = false;
+    for (n = 1; n <= 3; n++) {
+      if (val('next' + n) || val('res' + n)) { any = true; L.push('Goal ' + n + ': ' + one(val('next' + n))); L.push('Strengths / Resources: ' + one(val('res' + n))); }
+    }
+    if (!any) L.push('(none)');
+    return L.join('\n');
+  }
+
+  var btn = document.getElementById('send'), note = document.getElementById('note');
+  function fail(msg) { note.className = 'note err'; note.style.display = 'block'; note.textContent = msg; btn.disabled = false; btn.textContent = 'Send to Mike'; }
+
+  btn.addEventListener('click', function () {
+    var name = val('client_name'), email = val('client_email'), date = val('session_date');
+    if (!name) { fail('Please add your name.'); return; }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { fail('Please check your email address.'); return; }
+    note.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var text = buildText();
+    var subject = 'Your Week: ' + name + (date ? ', ' + date : '');
+    emailjs.send(SERVICE, TEMPLATE_TO_MIKE, { from_name: name, email: email || 'cavettmc@gmail.com', form_name: 'Your Week', subject: subject, message: text })
+    .then(function () {
+      if (TEMPLATE_TO_CLIENT && email) {
+        return emailjs.send(SERVICE, TEMPLATE_TO_CLIENT, { to_email: email, to_name: name, subject: subject, message: text })
+          .then(function () { return 'copy'; }, function () { return 'nocopy'; });
+      }
+      return 'nocopy';
+    })
+    .then(function (r) {
+      document.getElementById('form').style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+      document.getElementById('done-msg').textContent = r === 'copy'
+        ? 'Mike has it, and a copy is on its way to ' + email + '.'
+        : 'Mike has it. This is your copy.';
+      document.getElementById('copy').textContent = text;
+      window.scrollTo(0, 0);
+    }, function (err) {
+      fail('Something went wrong and it did not send. Please try again, or email Mike directly.');
+      if (window.console) console.error(err);
+    });
+  });
+</script>
+</body>
+</html>
