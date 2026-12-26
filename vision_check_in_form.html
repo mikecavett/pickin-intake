@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Check-In — Pickin' Up Those Peaces</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #F7F2EC; color: #2C2C2C; padding: 24px 16px 60px; }
+  .container { max-width: 640px; margin: 0 auto; }
+
+  .brand { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #1B3A4B; text-transform: uppercase; margin-bottom: 6px; }
+  .rule { border: none; border-top: 3px solid #7B5733; margin: 8px 0 14px; }
+  .doc-title { font-size: 22px; color: #7B5733; font-style: italic; margin-bottom: 4px; }
+  .doc-sub { font-size: 12px; color: #999; margin-bottom: 28px; }
+
+  .callout { background: #EEF3F6; border-left: 5px solid #1B3A4B; padding: 16px 18px; border-radius: 4px; margin-bottom: 28px; }
+  .callout strong { display: block; color: #1B3A4B; font-size: 14px; margin-bottom: 6px; }
+  .callout p { color: #2C2C2C; font-size: 13px; line-height: 1.5; }
+
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .meta-field label { display: block; font-size: 12px; font-weight: 700; color: #1B3A4B; margin-bottom: 6px; }
+  .meta-field input, .meta-field select {
+    width: 100%; border: none; border-bottom: 2px solid #C8BEB4;
+    background: transparent; padding: 6px 0; font-size: 14px;
+    color: #2C2C2C; outline: none; font-family: Arial, sans-serif;
+    appearance: none; -webkit-appearance: none;
+  }
+  .meta-field input:focus, .meta-field select:focus { border-bottom-color: #1B3A4B; }
+  .meta-field select { cursor: pointer; }
+
+  .milestone-banner { border-radius: 6px; overflow: hidden; margin: 24px 0; display: none; }
+  .milestone-banner .m-hdr { background: #1B3A4B; padding: 14px 18px; display: flex; align-items: baseline; gap: 14px; }
+  .milestone-banner .m-day { color: #C4A882; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .milestone-banner .m-num { color: #fff; font-size: 32px; font-weight: 700; line-height: 1; }
+  .milestone-banner .m-sub { color: #B8D0DC; font-size: 13px; }
+
+  .hold-block { background: #fff; border: 1px solid #E0D8D0; border-radius: 6px; margin-bottom: 18px; overflow: hidden; }
+  .hold-hdr { background: #F7F2EC; border-bottom: 1px solid #E0D8D0; padding: 12px 16px; }
+  .hold-hdr strong { font-size: 14px; color: #1B3A4B; display: block; margin-bottom: 10px; }
+  .hold-options { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
+  .hold-option { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .hold-option input[type=radio] { width: 18px; height: 18px; accent-color: #1B3A4B; cursor: pointer; flex-shrink: 0; }
+  .hold-option .opt-label { font-size: 14px; font-weight: 700; color: #1B3A4B; }
+  .hold-option .opt-sub { font-size: 12px; color: #888; font-style: italic; }
+
+  .vision-block { background: #fff; border: 1px solid #E0D8D0; border-radius: 6px; margin-bottom: 18px; overflow: hidden; }
+  .vision-hdr { background: #F7F2EC; border-bottom: 1px solid #E0D8D0; padding: 12px 16px; }
+  .vision-hdr strong { font-size: 14px; color: #1B3A4B; }
+  .vision-hdr p { font-size: 12px; color: #888; font-style: italic; margin-top: 4px; }
+  .vision-body { padding: 14px 16px; }
+  .vision-body textarea {
+    width: 100%; border: 1px solid #E0D8D0; border-radius: 4px;
+    padding: 12px; font-size: 14px; font-family: Arial, sans-serif;
+    color: #2C2C2C; background: #F7F2EC; resize: vertical;
+    min-height: 90px; outline: none; line-height: 1.6;
+  }
+  .vision-body textarea:focus { border-color: #1B3A4B; background: #fff; }
+  .vision-body textarea::placeholder { color: #BBB; font-style: italic; }
+
+  .question-block { background: #fff; border: 1px solid #E0D8D0; border-radius: 6px; margin-bottom: 18px; overflow: hidden; }
+  .question-hdr { background: #F7F2EC; border-bottom: 1px solid #E0D8D0; padding: 12px 16px; }
+  .question-hdr .q-text { font-size: 15px; font-weight: 700; color: #1B3A4B; }
+  .question-hdr .q-sub { font-size: 12px; color: #888; font-style: italic; margin-top: 4px; }
+  .question-body { padding: 14px 16px; }
+  .question-body textarea {
+    width: 100%; border: 1px solid #E0D8D0; border-radius: 4px;
+    padding: 12px; font-size: 14px; font-family: Arial, sans-serif;
+    color: #2C2C2C; background: #F7F2EC; resize: vertical;
+    min-height: 110px; outline: none; line-height: 1.6;
+  }
+  .question-body textarea:focus { border-color: #1B3A4B; background: #fff; }
+  .question-body textarea::placeholder { color: #BBB; font-style: italic; }
+
+  .fields-wrap { display: none; }
+
+  .submit-wrap { margin-top: 32px; text-align: center; }
+  .submit-btn { background: #1B3A4B; color: #fff; border: none; padding: 14px 48px; font-size: 15px; font-weight: 700; border-radius: 4px; cursor: pointer; letter-spacing: 0.5px; }
+  .submit-btn:hover { background: #7B5733; }
+  .submit-btn:disabled { background: #999; cursor: not-allowed; }
+
+  .status { margin-top: 20px; padding: 14px 16px; border-radius: 4px; font-size: 13px; font-weight: 600; text-align: center; display: none; }
+  .status.success { background: #EEF7EE; color: #2B5E4F; border: 1px solid #B8D8C8; }
+  .status.error { background: #FDF0EE; color: #8B3A3A; border: 1px solid #E8C8C4; }
+
+  .results-panel { display: none; background: #fff; border: 1.5px solid #C8BEB4; border-radius: 6px; padding: 24px; margin-top: 20px; }
+  .results-panel h2 { color: #1B3A4B; font-size: 17px; margin-bottom: 6px; font-family: Arial, sans-serif; }
+  .results-sent { color: #2B5E4F; font-size: 13px; margin-bottom: 20px; font-style: italic; }
+  .results-section { margin-bottom: 16px; }
+  .results-section h3 { color: #7B5733; font-size: 13px; font-weight: 700; border-bottom: 1px solid #E0D8D0; padding-bottom: 4px; margin-bottom: 8px; text-transform: uppercase; }
+  .results-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #2C2C2C; padding: 5px 0; border-bottom: 1px solid #F4F4F4; }
+  .results-row .lbl { color: #666; }
+  .results-row .val { font-weight: 700; color: #1B3A4B; font-size: 14px; }
+  .results-text { font-size: 13px; color: #2C2C2C; line-height: 1.6; white-space: pre-wrap; padding-left: 8px; border-left: 3px solid #E0D8D0; margin-top: 4px; }
+  .btn-print { background: #7B5733; color: #fff; border: none; padding: 10px 28px; font-size: 13px; font-weight: 700; border-radius: 4px; cursor: pointer; margin-top: 16px; display: block; }
+  .btn-print:hover { background: #1B3A4B; }
+
+  .footer-note { margin-top: 40px; text-align: center; font-size: 11px; color: #BBBBBB; }
+
+  @media print {
+    .no-print { display: none !important; }
+    .results-panel { display: block !important; border: none; padding: 8px 0; }
+    body { background: #fff !important; padding: 16px; }
+    .btn-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand no-print">Pickin&rsquo; Up Those Peaces</div>
+  <hr class="rule no-print">
+  <div class="doc-title no-print">Vision Check-In</div>
+  <div class="doc-sub no-print">Every 90 days &nbsp;&middot;&nbsp; One question: does the vision still hold?</div>
+
+  <div class="callout no-print">
+    <strong>Take a few minutes with this before we talk.</strong>
+    <p>A lot has happened since you wrote that vision. This is your chance to look at it honestly, tell me what shifted, and say where you are going from here. There are no wrong answers.</p>
+  </div>
+
+  <div class="meta-grid no-print">
+    <div class="meta-field">
+      <label>Your Name</label>
+      <input type="text" id="client_name" placeholder="Full name">
+    </div>
+    <div class="meta-field">
+      <label>Check-In Date</label>
+      <input type="date" id="checkin_date">
+    </div>
+  </div>
+
+  <div class="meta-grid no-print" style="margin-bottom:28px;">
+    <div class="meta-field">
+      <label>Which Check-In Is This?</label>
+      <select id="milestone" onchange="showMilestone()">
+        <option value="">Select...</option>
+        <option value="90">Day 90</option>
+        <option value="180">Day 180</option>
+        <option value="270">Day 270</option>
+        <option value="360">Day 360</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- milestone banner -->
+  <div class="milestone-banner no-print" id="milestone_banner">
+    <div class="m-hdr">
+      <div>
+        <div class="m-day">Day</div>
+        <div class="m-num" id="milestone_num">90</div>
+      </div>
+      <div class="m-sub" id="milestone_sub">Three months in. Let&rsquo;s see where you are.</div>
+    </div>
+  </div>
+
+  <!-- fields shown after milestone selected -->
+  <div class="fields-wrap no-print" id="fields_wrap">
+
+    <!-- Vision -->
+    <div class="vision-block">
+      <div class="vision-hdr">
+        <strong>Your Wellness Vision</strong>
+        <p>Please write it out here, even if nothing has changed.</p>
+      </div>
+      <div class="vision-body">
+        <textarea id="vision" placeholder="Write your wellness vision here, in present tense."></textarea>
+      </div>
+    </div>
+
+    <!-- Does it hold -->
+    <div class="hold-block">
+      <div class="hold-hdr">
+        <strong>Does the vision still hold?</strong>
+      </div>
+      <div class="hold-options">
+        <label class="hold-option">
+          <input type="radio" name="holds" id="holds_yes" value="Holds">
+          <div>
+            <div class="opt-label">Holds</div>
+            <div class="opt-sub">The vision is still true. I&rsquo;m still working toward it.</div>
+          </div>
+        </label>
+        <label class="hold-option">
+          <input type="radio" name="holds" id="holds_evolved" value="Evolved">
+          <div>
+            <div class="opt-label">Evolved</div>
+            <div class="opt-sub">The core is there but some things have shifted or deepened.</div>
+          </div>
+        </label>
+        <label class="hold-option">
+          <input type="radio" name="holds" id="holds_rebuild" value="Needs rebuilding">
+          <div>
+            <div class="opt-label">Needs rebuilding</div>
+            <div class="opt-sub">Something changed. The vision needs to be looked at again together.</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-block">
+      <div class="question-hdr">
+        <div class="q-text">What changed or shifted?</div>
+        <div class="q-sub">In your life, your thinking, your priorities, your body, whatever it is.</div>
+      </div>
+      <div class="question-body">
+        <textarea id="q1" placeholder="Write as much or as little as you want."></textarea>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <div class="question-hdr">
+        <div class="q-text">What are you still working through?</div>
+        <div class="q-sub">The thing that is still unresolved, still sitting there, still requiring something from you.</div>
+      </div>
+      <div class="question-body">
+        <textarea id="q2" placeholder="Write as much or as little as you want."></textarea>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+      <div class="question-hdr">
+        <div class="q-text">What are you committing to?</div>
+      </div>
+      <div class="question-body">
+        <textarea id="q3" placeholder="Write as much or as little as you want."></textarea>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" id="submit_btn" onclick="submitForm()">Send to Mike</button>
+      <div class="status" id="status_msg"></div>
+    </div>
+
+  </div><!-- /fields_wrap -->
+
+  <div class="results-panel" id="results-panel">
+    <h2>PICKIN&rsquo; UP THOSE PEACES &middot; Vision Check-In</h2>
+    <div class="results-sent">Your check-in has been sent to Mike. Your answers are below for your records.</div>
+    <div id="results-content"></div>
+    <button class="btn-print no-print" onclick="window.print()">Print Your Responses</button>
+  </div>
+
+  <div class="footer-note no-print">Pickin&rsquo; Up Those Peaces &nbsp;&middot;&nbsp; Vision Check-In &nbsp;&middot;&nbsp; 2026</div>
+
+</div>
+
+<script>
+  (function(){ emailjs.init('9-AsILd_Lat9pm48a'); })();
+
+  var milestoneSubtitles = {
+    '90':  'Three months in. Let&rsquo;s see where you are.',
+    '180': 'Six months in. The midpoint.',
+    '270': 'Nine months in. You&rsquo;re close to something.',
+    '360': 'A full year. This is the one that matters most.',
+  };
+
+  function showMilestone() {
+    var val = document.getElementById('milestone').value;
+    var banner = document.getElementById('milestone_banner');
+    var fields = document.getElementById('fields_wrap');
+    if (val) {
+      document.getElementById('milestone_num').textContent = val;
+      document.getElementById('milestone_sub').innerHTML = milestoneSubtitles[val];
+      banner.style.display = 'block';
+      fields.style.display = 'block';
+    } else {
+      banner.style.display = 'none';
+      fields.style.display = 'none';
+    }
+  }
+
+  function submitForm() {
+    var name      = document.getElementById('client_name').value.trim();
+    var date      = document.getElementById('checkin_date').value;
+    var milestone = document.getElementById('milestone').value;
+    var vision    = document.getElementById('vision').value.trim();
+    var q1        = document.getElementById('q1').value.trim();
+    var q2        = document.getElementById('q2').value.trim();
+    var q3        = document.getElementById('q3').value.trim();
+    var holdsEl   = document.querySelector('input[name="holds"]:checked');
+    var btn       = document.getElementById('submit_btn');
+    var status    = document.getElementById('status_msg');
+
+    if (!name)      { alert('Please enter your name.'); return; }
+    if (!milestone) { alert('Please select which check-in this is.'); return; }
+    if (!vision)    { alert('Please write out your wellness vision.'); return; }
+    if (!holdsEl)   { alert('Please indicate whether your vision still holds.'); return; }
+    if (!q1)        { alert('Please answer the first question before sending.'); return; }
+    if (!q2)        { alert('Please answer the second question before sending.'); return; }
+    if (!q3)        { alert('Please answer the third question before sending.'); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    var holdsVal = holdsEl.value;
+
+    var lines = [
+      'VISION CHECK-IN',
+      'Submitted: ' + new Date().toLocaleString(),
+      '',
+      'CLIENT',
+      'Name: ' + name,
+      'Check-In Date: ' + (date || 'not specified'),
+      'Milestone: Day ' + milestone,
+      '',
+      '--- VISION ---',
+      vision,
+      '',
+      'Does the vision still hold? ' + holdsVal,
+      '',
+      '--- REFLECTION ---',
+      '',
+      'What changed or shifted?',
+      q1,
+      '',
+      'What are you still working through?',
+      q2,
+      '',
+      'What are you committing to?',
+      q3,
+    ];
+
+    emailjs.send('service_v4dxl9i', 'template_u5addae', {
+      from_name: name,
+      email: 'cavettmc@gmail.com',
+      subject: 'Vision Check-In (Day ' + milestone + ') \u2014 ' + name + (date ? ' \u2014 ' + date : ''),
+      message: lines.join('\n'),
+    }).then(function() {
+      btn.textContent = 'Sent';
+      status.className = 'status success no-print';
+      status.style.display = 'block';
+      status.textContent = 'Received. See you in the session.';
+
+      var panel = document.getElementById('results-panel');
+      panel.style.display = 'block';
+
+      function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+      var html = '<div class="results-section"><h3>Session</h3>'
+        + '<div class="results-row"><span class="lbl">Name</span><span class="val">' + esc(name) + '</span></div>'
+        + '<div class="results-row"><span class="lbl">Milestone</span><span class="val">Day ' + milestone + '</span></div>'
+        + (date ? '<div class="results-row"><span class="lbl">Date</span><span class="val">' + date + '</span></div>' : '')
+        + '<div class="results-row"><span class="lbl">Vision status</span><span class="val">' + esc(holdsVal) + '</span></div>'
+        + '</div>'
+        + '<div class="results-section"><h3>Your Wellness Vision</h3><div class="results-text">' + esc(vision) + '</div></div>'
+        + '<div class="results-section"><h3>What changed or shifted?</h3><div class="results-text">' + esc(q1) + '</div></div>'
+        + '<div class="results-section"><h3>What are you still working through?</h3><div class="results-text">' + esc(q2) + '</div></div>'
+        + '<div class="results-section"><h3>What are you committing to?</h3><div class="results-text">' + esc(q3) + '</div></div>';
+
+      document.getElementById('results-content').innerHTML = html;
+
+    }, function(err) {
+      btn.disabled = false;
+      btn.textContent = 'Send to Mike';
+      status.className = 'status error';
+      status.style.display = 'block';
+      status.textContent = 'Something went wrong. Try again or email Mike directly.';
+      console.error(err);
+    });
+  }
+</script>
+</body>
+</html>
